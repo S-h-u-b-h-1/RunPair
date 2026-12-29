@@ -1,0 +1,12 @@
+<testsuite name="orders" tests="10" skipped="1" failures="0" errors="0">
+  <testcase classname="cart.Totals" name="test_tax_rounding"/>
+  <testcase classname="cart.Totals" name="test_zone_fallback"/>
+  <testcase classname="cart.Totals" name="test_empty_cart"/>
+  <testcase classname="cart.Totals" name="test_currency[EUR]"/>
+  <testcase classname="checkout.Refund" name="test_refund_once"><skipped/></testcase>
+  <testcase classname="checkout.Payment" name="test_zero_balance"/>
+  <testcase classname="checkout.Payment" name="test_zero_balance"/>
+  <testcase classname="orders.Receipt" name="test_unicode_address"/>
+  <testcase classname="orders.Receipt" name="test_send_email"/>
+  <testcase classname="orders.Receipt" name="test_empty_address"/>
+</testsuite>

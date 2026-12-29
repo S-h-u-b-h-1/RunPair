@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+out/
+
+/demo.html
+/summary.md
+/review.html
+/evidence.md
+/before.xml
+/after.xml

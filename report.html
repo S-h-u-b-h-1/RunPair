@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RunPair · Test comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#172f34;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:0 4% 36px}header,.bar,nav,.tools,.brand{display:flex;align-items:center;gap:12px}header,.bar,nav{justify-content:space-between}
+header{padding:25px 0;border-bottom:1px solid #c6d0c9}.brand{font-weight:740;letter-spacing:-1px;font-size:25px}
+svg{width:34px;height:34px}small,footer{font-size:13px;color:#506566}h1{font-size:clamp(35px,5.7vw,68px);line-height:1.06;margin:9px 0 12px;letter-spacing:-.05em}
+p{margin:0;color:#455d5f}.eyebrow{font:600 12px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:#32675f}
+.bar{padding:42px 0 32px;align-items:flex-end;flex-wrap:wrap}button,input{font:inherit;color:inherit;border-radius:7px;padding:10px 14px;background:white;border:1px solid #becac4;font-size:14px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#007b68}button:focus-visible,input:focus-visible{outline:3px solid #47a795;outline-offset:3px}
+#save{background:#173a39;color:white;border:none;padding:13px 18px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#143737;border-radius:13px;color:#f7fbf4;padding:23px 0}
+.metrics>div{padding:0 12%;display:flex;flex-direction:column;gap:5px}.metrics>div+div{border-left:1px solid #3e5e5c}
+.metrics span{font-size:14px;color:#c7dad4}.metrics strong{font-size:38px;font-weight:520;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.metrics div:nth-child(2) strong{color:#88e5c7}.metrics div:nth-child(3) strong{color:#ffbd95}
+nav{margin:30px 0 14px;flex-wrap:wrap}.tools{gap:5px}.tools button{border-color:transparent;background:none}
+.tools button[aria-pressed=true]{background:#d9eae3;color:#135a4b}input{min-width:235px}
+.table{border:1px solid #d1dad4;background:white;border-radius:12px;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th,td{padding:14px 17px;border-bottom:1px solid #e3e9e4}th{font-size:12px;color:#526465;background:#edf1ec;font-weight:600}
+th:first-child{width:53%}td+td{white-space:nowrap;color:#385354;text-transform:capitalize}tr:last-child td{border:0}
+td small,code{display:block;overflow-wrap:anywhere}td small{font-size:12px;margin-bottom:2px}code{font:500 13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+td b{display:inline-block;font-size:12px;border-radius:5px;padding:4px 9px;background:#eaf0ed;color:#435957;text-transform:none}
+[data-kind=review] b{color:#893d18;background:#ffebda}[data-kind=fixed] b{color:#075a41;background:#d6f4e6}
+footer{padding-top:19px}#count{font-weight:600}#none{padding:30px;text-align:center}#status{margin-top:10px;font-size:13px}
+@media(max-width:650px){.metrics{grid-template-columns:1fr 1fr;gap:18px 0}.metrics div:nth-child(3){border:0}.bar{padding-top:26px}.tools{flex-wrap:wrap}.tools button{padding:8px 10px}input{width:100%}th,td{padding:11px 10px}table{min-width:545px}.brand{font-size:22px}header small{font-size:11px}}
+@media print{nav,button,#status{display:none}.table{overflow:visible}.metrics{background:white}.metrics *{color:#172f34!important}tr{break-inside:avoid}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+<rect width="36" height="36" rx="9" fill="#143737"/><path d="M9 9v4q0 5 6 5h6q6 0 6 5v4" stroke="#7de5c4" stroke-width="3"/>
+<circle cx="9" cy="9" r="3.5" fill="white"/><circle cx="27" cy="27" r="3.5" fill="#7de5c4"/><path d="M24 10l2.3 2.3L31 7M6 24l6 6m0-6l-6 6" stroke="white" stroke-width="2.2"/></svg>RunPair</div><small>JUnit XML &nbsp; / &nbsp; Offline report</small></header>
+<section class="bar"><div><div class="eyebrow">Before → After</div><h1>@@TITLE@@</h1>
+<p>Only a failure or error followed by a confirmed pass counts as fixed.</p></div>
+<button id="save">↓ &nbsp; Save PR summary</button></section>
+<div class="metrics"><div><span>Test identities</span><strong>@@N@@</strong></div>
+<div><span>Fixed</span><strong>@@FIXED@@</strong></div><div><span>To review</span><strong>@@REVIEW@@</strong></div>
+<div><span>Unchanged</span><strong>@@UNCHANGED@@</strong></div></div>
+<nav aria-label="Filter results"><div class="tools"><button data-filter="all" aria-pressed="true">All tests</button>
+<button data-filter="review" aria-pressed="false">To review</button><button data-filter="fixed" aria-pressed="false">Fixed</button>
+<button data-filter="other" aria-pressed="false">Other</button></div>
+<input id="query" type="search" aria-label="Search test or status" placeholder="Search test or status"></nav>
+<div class="table"><table aria-label="Test transitions"><thead><tr><th>Test</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+<tbody>@@ROWS@@</tbody></table><p id="none" hidden>No matching tests. Try another filter.</p></div>
+<footer><span id="count" aria-live="polite"></span> &nbsp;·&nbsp; Only tests present in at least one report are visible. Repeated identities need a manual check.
+<p id="status" role="status">The Markdown summary covers all tests and omits test names, paths and failure logs.</p></footer>
+<textarea hidden id="summary">@@MD@@</textarea>
+</main>
+<script>
+const rows=[...document.querySelectorAll('tbody tr')],buttons=[...document.querySelectorAll('[data-filter]')];
+const byId=id=>document.getElementById(id);
+let mode='all';
+const searchText=rows.map(row=>[...row.cells].map(c=>c.textContent).join(' ').toLowerCase());
+function refresh(){
+ const q=byId('query').value.trim().toLowerCase();
+ let shown=0;
+ rows.forEach((row,i)=>{
+   row.hidden=(mode!=='all' && mode!==row.dataset.kind)||!searchText[i].includes(q);
+   if(!row.hidden)shown++;
+ });
+ byId('count').textContent=shown+' of '+rows.length+' shown';
+ byId('none').hidden=shown!==0;
+}
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+ mode=btn.dataset.filter;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ refresh();
+}));
+byId('query').addEventListener('input',refresh);
+byId('save').addEventListener('click',()=>{
+ const url=URL.createObjectURL(new Blob([byId('summary').value],{type:'text/markdown;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='RunPair-summary.md';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+ byId('status').textContent='Summary requested for all tests. Test names and failure logs are omitted.';
+});
+refresh();
+</script>
+</html>
