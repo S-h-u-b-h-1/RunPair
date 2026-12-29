@@ -1,5 +1,7 @@
 # RunPair
 
+By [Shubhaang Kataruka](https://github.com/S-h-u-b-h-1) · SWoC Season 7
+
 **Which failing tests actually passed on the next run?** RunPair compares two JUnit XML files offline. It produces a Markdown summary for a pull request and a searchable HTML report for local review.
 
 In the included example, five failures and errors drop to zero. Only **two** are confirmed fixes. One test vanished, one was skipped, and one appeared twice. RunPair flags all three for review.
@@ -45,7 +47,7 @@ Default mode prints Markdown and exits 0 after a successful comparison. With `--
 
 ## Evidence from a real patch
 
-I built this for the SWoC Season 7 Codex challenge after reviewing data-validation regressions. I used Codex to implement the matcher, write tests and check the report against two fresh pytest runs. In the same 31 selected cases, 6 failed before the patch, then all 31 passed. RunPair reported 6 fixed and 25 unchanged. Four Parquet tests were excluded from both runs, so the comparison makes no claim about them. The examples in this repository are synthetic.
+Two pytest runs covered the same 31 tests for a data-validation patch. Before the change, 6 failed and 25 passed. After the change, all 31 passed. RunPair reported 6 fixed and 25 unchanged. Both runs excluded four Parquet tests. The examples in this repository use synthetic data.
 
 ## Development
 
