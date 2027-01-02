@@ -1,6 +1,6 @@
 # RunPair
 
-By [Shubhaang Kataruka](https://github.com/S-h-u-b-h-1) · SWoC Season 7
+By [Shubhaang Kataruka](https://github.com/S-h-u-b-h-j-i) · SWoC Season 7
 
 **Which failing tests actually passed on the next run?** RunPair compares two JUnit XML files offline. It produces a Markdown summary for a pull request and a searchable HTML report for local review.
 
